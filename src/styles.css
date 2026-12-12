@@ -13,7 +13,7 @@
 button.primary {
   padding: 10px;
   border: solid 1px var(--primary-colour);
-  background-colour: var(--primary-colour);
+  background-color: var(--primary-colour);
   color: white;
   border-radius: 8px;
 

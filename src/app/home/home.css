@@ -9,6 +9,7 @@
 
 }
 
+
 input[type="text"] {
   border: solid 1px var(--primary-colour);
   padding: 10px;
@@ -24,6 +25,7 @@ input[type="text"] {
   justify-content: center;
   align-items: center;
   margin-top: 10px;
+
 }
 
 @media (max-width: 470px) {
@@ -41,7 +43,7 @@ button {
 
 }
 
-
+/* This might need to be adjusted later on the upper bound is causing dynamic sizing issues */
 @media (min-width: 500px) and (max-width: 768px) {
   .results {
     grid-template-columns: repeat(2, 1fr);
