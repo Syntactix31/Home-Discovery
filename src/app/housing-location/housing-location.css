@@ -1,5 +1,5 @@
 .listing {
-  background: var(--primary-colour);
+  background: var(--accent-colour);
   border-radius: 30px;
   padding-bottom: 30px;
 
@@ -25,8 +25,13 @@
 }
 
 .listing-location::before {
-  content: url('/public/location-pin.svg') / '';
+  content: url('/location-pin.svg') / '';
+  display: inline-block;
+  width: 1em;
+  margin-right: 10px;
+  vertical-align: middle;
 }
+
 
 section.listing a {
   padding-left: 20px;
@@ -41,4 +46,14 @@ section.listing a::after {
   
 }
 
+section.listing:hover {
+  box-shadow: 0px 0px 20px var(--shadow-colour);
+  scale: 1.02;
+  cursor: pointer;
 
+}
+
+section.listing:active {
+  scale: 1;
+
+}

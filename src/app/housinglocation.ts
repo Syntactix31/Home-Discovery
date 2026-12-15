@@ -9,3 +9,6 @@ export interface HousingLocationInfo {
   laundry: boolean;
 
 }
+
+
+
