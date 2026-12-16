@@ -2,8 +2,8 @@
 .results {
   display: grid;
   column-gap: 14px;
-  row-gap: 14px;
-  grid-template-columns: repeat(auto-fill, minmax(400px, 400px));
+  row-gap: 50px;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 200px));
   margin-top: 50px;
   justify-content: space-around;
 
@@ -60,6 +60,7 @@ button {
 @media (max-width: 499px) {
   .results {
     grid-template-columns: 1fr;
+    padding: 0 20px;
   }
 
   input[type="text"] {
