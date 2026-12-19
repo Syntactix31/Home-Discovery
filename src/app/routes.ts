@@ -12,7 +12,7 @@ const routeConfig: Routes = [
   {
     path: 'details/:id',
     component: Details,
-    title: 'Home details',
+    title: 'Home Details',
 
   },
 ];

@@ -35,18 +35,25 @@
 }
 
 
-section.listing a {
-  padding-left: 20px;
+.learn-more {
+  text-align: right;
+  padding-right: 20px;
+  padding-top: 10px;
   text-decoration: none;
   color: var(--primary-colour);
-
-}
-
-section.listing a::after {
-  content: '\203A';
-  margin-left: 5px;
   
 }
+
+.learn-more:hover {
+  padding-right: 16px;
+}
+
+.learn-more-text:hover {
+  text-decoration: underline;
+  
+}
+
+
 
 section.listing:hover {
   box-shadow: 0px 0px 20px var(--shadow-colour);
@@ -60,5 +67,8 @@ section.listing:active {
 
 }
 
+section.listing {
+  padding-bottom: 20px;
 
+}
 
