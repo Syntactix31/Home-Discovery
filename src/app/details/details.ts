@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { HousingService } from '../housing-service';
 import { HousingLocationInfo } from '../housinglocation';
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -33,17 +33,17 @@ import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
         <section class="listing-apply mb-10">
           <h2 class="section-heading font-bold">Apply now to live here!</h2>
 
-          <form [formGroup]="applyForm" (submit)="submitApplication()">
+          <form [formGroup]="applyForm" (submit)="submitApplication()" class="p-4 border-2 border-[var(--primary-colour)] border-l-0 rounded-r-2xl sm:mr-20">
             <label for="first-name" class="!text-[var(--primary-colour)]">First Name</label>
-            <input id="first-name" type="text" formControlName="firstName" class="!text-sm !font-bold" />
+            <input id="first-name" type="text" formControlName="firstName" class="!text-sm !font-bold" maxLength=50 required />
             
             <label for="last-name" class="!text-[var(--primary-colour)]">Last Name</label>
-            <input id="last-name" type="text" formControlName="lastName" class="!text-sm !font-bold" />
+            <input id="last-name" type="text" formControlName="lastName" class="!text-sm !font-bold" maxLength=50 required />
 
             <label for="email" class="!text-[var(--primary-colour)]">Email</label>
-            <input id="email" type="email" formControlName="email" class="!text-sm !font-bold" />
+            <input id="email" type="email" formControlName="email" class="!text-sm !font-bold" maxLength=100 required />
             
-            <button type type="submit" class="primary hover:cursor-pointer active:scale-95">Apply Now</button>
+            <button type type="submit" [disabled]="applyForm.invalid" class="primary hover:cursor-pointer active:scale-95 mt-5">Apply Now</button>
           </form>
 
         </section>
@@ -54,6 +54,7 @@ import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
     
   `,
 })
+
 export class Details {
   // NOTE: ADD ANIMATED BUTTON FOR DROPDOWN FORM - IT SHOULDN'T DISPLAY IMMEDIATELY
 
@@ -63,9 +64,9 @@ export class Details {
   housingLocation: HousingLocationInfo | undefined;
 
   applyForm = new FormGroup ({
-    firstName: new FormControl(''),
-    lastName: new FormControl(''),
-    email: new FormControl(''),
+    firstName: new FormControl('', Validators.required),
+    lastName: new FormControl('', Validators.required),
+    email: new FormControl('', Validators.required),
 
   });
 
@@ -77,12 +78,26 @@ export class Details {
   }
 
   submitApplication() {
+    if(this.applyForm.invalid) return;
+
     this.housingService.submitApplication(
       this.applyForm.value.firstName ?? '',
       this.applyForm.value.lastName ?? '',
       this.applyForm.value.email ?? '',
 
     );
+
+    this.resetFields();
+  }
+
+  resetFields() {
+    this.applyForm.reset({
+      firstName: '',
+      lastName: '',
+      email: '',
+
+    });
+
   }
 
 }

@@ -9,13 +9,13 @@ import { HousingService } from '../housing-service';
   styleUrl: './home.css',
   template: `
     <section>
-      <form class="search-form">
-        <input type="text" placeholder="Filter by city" maxLength="50" />
-        <button class="primary" type="button">Search</button>
+      <form class="search-form" (submit)="$event.preventDefault(); filterResults(filter.value)">
+        <input type="text" placeholder="Filter by city" maxLength="50" #filter />
+        <button class="primary active:scale-95 hover:cursor-pointer" type="submit">Search</button>
       </form>
     </section>
     <section class="results">
-      @for (housingLocation of housingLocationList; track $index) {
+      @for (housingLocation of filteredLocationList; track $index) {
         <app-housing-location [housingLocation]="housingLocation" />
       }
     </section>
@@ -25,15 +25,30 @@ import { HousingService } from '../housing-service';
 
 export class Home {
   housingLocationList: HousingLocationInfo[] =[];
+  filteredLocationList: HousingLocationInfo[] = [];
 
   housingService: HousingService = inject(HousingService);
 
   constructor() {
     this.housingLocationList = this.housingService.getAllHousingLocations();
+    this.filteredLocationList = this.housingLocationList;
+
   }
 
+  filterResults(text: string) {
+    const query = text.trim().toLowerCase();
+
+    if (!query) {
+      this.filteredLocationList = this.housingLocationList;
+      return;
+    }
+
+    this.filteredLocationList = this.housingLocationList.filter((housingLocation) =>
+    [housingLocation.name, housingLocation.city, housingLocation.state].some(
+      (value) => value?.toLowerCase().includes(query)
+    ));
+    
+  }
 
 }
-
-
 
